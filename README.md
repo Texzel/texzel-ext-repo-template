@@ -62,7 +62,7 @@ You can test everything today without a server. `tools/build_repo.py --check` do
 .venv/bin/python tools/build_repo.py --check https://you.github.io/your-repo/repo.json --cache ~/.cache/my-repo.json
 ```
 
-It checks the signature with the repo key, that the version did not go back, and that the list has not expired (a repo with no expiry passes, with a notice). Add `--deep` to also download every package and check its SHA-256, its signature and its permissions. Until servers can add repos, the way to put an extension on a server is `texzel ext install` from the [SDK](https://github.com/Texzel/texzel-ext/tree/v0.4.0#readme).
+It checks the signature with the repo key, that the version did not go back, and that the list has not expired (a repo with no expiry passes, with a notice). Add `--deep` to also download every package and check its SHA-256, its signature and its permissions. Until servers can add repos, the way to put an extension on a server is `texzel ext install` from the [SDK](https://github.com/Texzel/texzel-ext/tree/v0.5.0#readme).
 
 ## Quick start
 
@@ -80,7 +80,7 @@ The `publish` workflow does nothing until you put your key in `repo.yaml` (step 
 tools/ci.sh
 ```
 
-This makes `.venv` with the Texzel extension SDK (pinned to tag `v0.4.0`) and `pytest`, runs the tests of the build tool, then runs `texzel ext test` for the placeholder extension. Everything should pass before you change anything.
+This makes `.venv` with the Texzel extension SDK (pinned to tag `v0.5.0`) and `pytest`, runs the tests of the build tool, then runs `texzel ext test` for the placeholder extension. Everything should pass before you change anything.
 
 ### 3. Make the repo key
 
@@ -151,14 +151,14 @@ It prints the **fingerprint** of your repo key. Publish that fingerprint somewhe
 | `tools/ci.sh` | Runs the tool tests and the tests of every extension in `src/`. |
 | `tests/` | Tests for the tools, with throwaway keys made on the fly. |
 | `LICENSE` | Apache License 2.0, for the template. Your extensions can use another licence. |
-| `requirements.txt` | The SDK (pinned to `v0.4.0`) and pytest. |
+| `requirements.txt` | The SDK (pinned to `v0.5.0`) and pytest. |
 | `.github/workflows/check.yml` | Pull request check. |
 | `.github/workflows/release.yml` | Release on a tag `<id>-v<version>`. |
 | `.github/workflows/publish.yml` | Builds, signs and publishes `repo.json` on Pages. |
 
 ## Developing the extension
 
-The extension SDK has its own documentation: [github.com/Texzel/texzel-ext](https://github.com/Texzel/texzel-ext/tree/v0.4.0#readme). It explains manifests, permissions, events, actions, the test harness and `texzel ext dev`, which runs your extension against a fake Texzel server on your computer.
+The extension SDK has its own documentation: [github.com/Texzel/texzel-ext](https://github.com/Texzel/texzel-ext/tree/v0.5.0#readme). It explains manifests, permissions, events, actions, the test harness and `texzel ext dev`, which runs your extension against a fake Texzel server on your computer.
 
 The short version, from the extension folder:
 
@@ -313,7 +313,7 @@ The version number keeps growing across the rotation, so the new catalog is not 
 | `extensions` | list | One entry per extension, each in the format of an official Texzel index file (below). |
 | `revoked` | list | Revoked versions (below). Can be empty. |
 
-An entry of `extensions` has the same fields as an official index file (`extensions/<id>.yaml`), described in the SDK README under [The extension index](https://github.com/Texzel/texzel-ext/tree/v0.4.0#the-extension-index):
+An entry of `extensions` has the same fields as an official index file (`extensions/<id>.yaml`), described in the SDK README under [The extension index](https://github.com/Texzel/texzel-ext/tree/v0.5.0#the-extension-index):
 
 * `id`, `name`, `kind` (`code`, `remote` or `no-code`), `author` (`{name, url}`), `source`, `licence`, `summary`.
 * `key`: the extension's public key, **required in a repo**, pinned at the first version.
@@ -428,7 +428,7 @@ Branch protection blocks the bot. Allow the Actions bot to push, or turn the pro
 
 ### `texzel ext test` fails in CI but not here
 
-CI uses the SDK from `requirements.txt` (tag `v0.4.0`). Install the same: `tools/ci.sh` makes `.venv` from it.
+CI uses the SDK from `requirements.txt` (tag `v0.5.0`). Install the same: `tools/ci.sh` makes `.venv` from it.
 
 ### A version uses hooks or credentials and is refused
 
