@@ -1,0 +1,16 @@
+# texzel-extension.yaml
+schema: 1
+id: io.github.your-account.hello
+name: Hello
+version: 0.1.0
+summary: A placeholder that logs how many open tasks a recording has. Rename it and replace it.
+kind: code
+texzel: ">=0.2"
+author: {name: Your name, url: "https://github.com/your-account"}
+licence: Apache-2.0
+source: https://github.com/your-account/your-repo
+entry: hello:ext
+events:
+  task.confirmed: 1
+permissions:
+  data: [tasks:read]

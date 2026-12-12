@@ -1,0 +1,13 @@
+# The identity of this extension repo (repo format 1). Edit every value before you publish.
+format: 1
+name: My Texzel extensions
+description: Extensions for Texzel that I make and keep up to date.
+maintainer:
+  name: Your name
+  url: https://github.com/your-account
+homepage: https://github.com/your-account/your-repo
+# Your minisign public key: the second line of minisign.pub (it starts with RW). Make the pair with `texzel ext keygen`. See the README.
+key: PASTE_YOUR_PUBLIC_KEY_HERE
+# Days until repo.json expires, from 1 to 90 (the weekly publish job renews it). A server does not use an expired list, so a mirror cannot hold back a newer one to hide a revocation.
+# Remove this line for a repo with no expiry. That is valid, but the repo then does not prove its list is current, and `--check` says so.
+expires_days: 30
