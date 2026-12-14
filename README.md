@@ -2,6 +2,13 @@
 
 A template for your own Texzel extension repo. Copy it, put in your key and your extension, push a tag, and you have a signed catalog at a web address. Texzel servers cannot add such catalogs yet (see [Status](#status-servers-cannot-add-repos-yet)).
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/flow-dark.png">
+    <img src="docs/img/flow-light.png" alt="Four steps: your repo made from the template, a pushed tag that makes GitHub Actions build and sign repo.json, GitHub Pages serving repo.json and its signature, and a Texzel server that pins your key, checks the signature and installs when the owner says yes. Adding a repo on a server is planned." width="90%">
+  </picture>
+</p>
+
 ## Contents
 
 * [What this is](#what-this-is)
